@@ -36,6 +36,13 @@ Workbench 버전별 SSH 키 호환성을 고려하여 RSA 3072비트 키를 PEM 
 
 MySQL Workbench의 SSH 개인 키 인증 호환성 문제로 인해 이번 프로젝트의 임시 테스트용 SSH 키에는 passphrase를 설정하지 않습니다.
 
+다음 두 메시지가 표시되면 아무것도 입력하지 않고 Enter를 누릅니다.
+
+```text
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+```
+
 다음 두 파일이 생성됩니다.
 
 | 파일 | 용도 |
