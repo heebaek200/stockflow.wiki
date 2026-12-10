@@ -26,12 +26,12 @@ PowerShell에서 다음 명령을 실행합니다. 덮어쓰기 여부를 묻는
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.ssh" | Out-Null
-ssh-keygen -t rsa -b 3072 -m PEM -f "$HOME\.ssh\stockflow_qa_rsa"
+ssh-keygen -t rsa -b 3072 -m PEM -f "$HOME\.ssh\stockflow_qa" -C "stockflow-qa" -N ""
 ```
 
 Workbench 버전별 SSH 키 호환성을 고려하여 RSA 3072비트 키를 PEM 형식으로 생성합니다.
 
-키 보호용 암호(passphrase)를 입력하고 한 번 더 입력합니다. 입력 중에는 문자가 표시되지 않습니다. 이 암호는 추후 SSH 접속 시 본인이 사용하는 암호이며, DB 비밀번호와는 다릅니다.
+MySQL Workbench의 SSH 개인 키 인증 호환성 문제로 인해 이번 프로젝트의 임시 테스트용 SSH 키에는 passphrase를 설정하지 않습니다.
 
 다음 두 파일이 생성됩니다.
 
@@ -123,8 +123,7 @@ MySQL Workbench를 실행하고 홈 화면의 **MySQL Connections** 옆 `+` 버�
 1. 인프라 담당자로부터 SSH 공개 키 등록 완료 안내와 DB 비밀번호를 받습니다.
 2. MySQL Workbench에서 저장한 `Stockflow - Demo (QA)` 커넥션을 엽니다. 또는 커넥션 편집 화면에서 **Test Connection**을 눌러 연결을 먼저 확인할 수 있습니다.
 3. 최초 SSH 연결 시 서버 호스트 키 지문 확인 창이 표시되면 인프라 담당자가 알려 준 지문과 일치하는지 확인한 후에만 승인합니다.
-4. SSH 개인 키의 보호용 암호를 요청하면 2단계에서 본인이 설정한 passphrase를 입력합니다.
-5. MySQL 비밀번호를 요청하면 인프라 담당자에게 받은 DB 비밀번호를 입력합니다. 두 암호는 서로 다릅니다.
+4. MySQL 비밀번호를 요청하면 인프라 담당자에게 받은 DB 비밀번호를 입력합니다. 두 암호는 서로 다릅니다.
 
 Workbench가 SSH 터널을 생성하고 DB에 접속합니다. 별도의 PowerShell 터널 실행은 필요하지 않습니다.
 
