@@ -174,3 +174,4 @@ Workbench에서 해당 DB 커넥션의 SQL Editor 탭을 닫아 접속을 종료
 - [MySQL Workbench - SSL 설정](https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-methods-standard.html)
 - [MySQL Bugs #94620 - 암호로 보호된 Ed25519 키 호환성 보고](https://bugs.mysql.com/bug.php?id=94620)
 - [AWS - RDS SSL/TLS 연결](https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
+- [MySQL Bugs #97838 - Passphrase-encrypted private key authentication failure](https://bugs.mysql.com/bug.php?id=97838)
