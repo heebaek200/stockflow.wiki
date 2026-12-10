@@ -26,7 +26,10 @@ PowerShell에서 다음 명령을 실행합니다. 덮어쓰기 여부를 묻는
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.ssh" | Out-Null
-ssh-keygen -t rsa -b 3072 -m PEM -f "$HOME\.ssh\stockflow_qa" -C "stockflow-qa" -N ""
+
+ssh-keygen -t rsa -b 3072 -m PEM `
+    -f "$HOME\.ssh\stockflow_qa_rsa" `
+    -C "stockflow-qa"
 ```
 
 Workbench 버전별 SSH 키 호환성을 고려하여 RSA 3072비트 키를 PEM 형식으로 생성합니다.
