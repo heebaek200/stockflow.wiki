@@ -72,7 +72,7 @@ Get-Content "$HOME\.ssh\stockflow_qa_rsa.pub" | Set-Clipboard
 
 ## 3. 접속 정보 수신
 
-공개 키 등록과 IP 허용이 끝나면 인프라 담당자로부터 EC2 주소, RDS 엔드포인트, SSH·MySQL 계정명, EC2의 SSH 호스트 키 지문을 개인 메시지로 받습니다.
+공개 키 등록과 공인 IP 허용이 끝나면 인프라 담당자가 Bitwarden Send 링크를 개인 메시지로 보냅니다. 링크에서 EC2 주소, RDS 엔드포인트, SSH·MySQL 계정명, MySQL 비밀번호를 한 번에 확인합니다. 링크는 한 번만 열람할 수 있으며 생성 후 24시간이 지나면 삭제됩니다.
 
 ## 4. MySQL Workbench 커넥션 설정
 
@@ -118,21 +118,15 @@ SSH Key File에는 확장자가 `.pub`인 공개 키가 아닌 개인 키를 지
 
 ![MySQL Workbench SSL 설정 예시](images/stockflow-qa/03-workbench-ssl.png)
 
-설정을 완료하고 `OK` 버튼을 눌러 커넥션을 저장합니다. 인프라 담당자에게 설정이 끝났다고 알리고 DB 비밀번호를 요청합니다. 비밀번호는 현장에서 직접 받거나 Bitwarden Send로 받습니다. Send 링크는 한 번만 열람할 수 있고 생성 후 24시간이 지나면 삭제됩니다.
+설정을 완료하고 `OK` 버튼을 눌러 커넥션을 저장합니다.
 
 ## 5. DB 접속
 
 1. `Stockflow - Demo (QA)` 커넥션을 엽니다.
-2. 최초 접속 시 표시되는 SSH 호스트 키 지문을 인프라 담당자가 전달한 지문과 비교합니다. 일치할 때만 승인합니다. 일치하지 않으면 접속을 중단하고 인프라 담당자에게 문의합니다.
-3. MySQL 비밀번호 입력 창에 전달받은 DB 비밀번호를 입력합니다.
-4. SQL Editor에서 아래 SQL을 실행해 기본 스키마가 `stockflow`인지, MySQL 계정이 본인에게 배정된 계정인지, `Ssl_cipher` 값이 비어 있지 않은지 확인합니다.
+2. MySQL 비밀번호 입력 창에 Bitwarden Send에서 받은 비밀번호를 입력합니다.
+3. **Schemas** 패널에서 `stockflow` 스키마의 **Tables**를 펼칩니다. 테이블 목록이 표시되면 접속 준비 완료입니다.
 
-```sql
-SELECT DATABASE(), CURRENT_USER();
-SHOW SESSION STATUS LIKE 'Ssl_cipher';
-```
-
-인프라 담당자가 지정한 테스트 데이터로 등록·조회·수정·삭제를 확인한 뒤 결과를 알려 주세요. 접속이나 검증에 실패하면 오류 내용을 인프라 담당자에게 전달하고, SSH 호스트 키나 TLS 검증 설정을 낮추지 않습니다.
+접속에 실패하면 오류 내용을 인프라 담당자에게 전달합니다.
 
 사용이 끝나면 해당 커넥션의 SQL Editor 탭을 닫습니다.
 
