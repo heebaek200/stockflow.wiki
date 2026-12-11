@@ -74,6 +74,8 @@ Get-Content "$HOME\.ssh\stockflow_qa_rsa.pub" | Set-Clipboard
 
 공개 키 등록과 공인 IP 허용이 끝나면 인프라 담당자가 Bitwarden Send 링크를 개인 메시지로 보냅니다. 링크에서 EC2 주소, RDS 엔드포인트, SSH·MySQL 계정명, MySQL 비밀번호를 한 번에 확인합니다. 링크는 한 번만 열람할 수 있으며 생성 후 24시간이 지나면 삭제됩니다.
 
+열람 횟수를 초과했거나 링크가 만료된 경우, 인프라 담당자에게 새 Bitwarden Send 링크를 요청해 주세요.
+
 ## 4. MySQL Workbench 커넥션 설정
 
 ### 4.1. RDS CA 인증서 다운로드
